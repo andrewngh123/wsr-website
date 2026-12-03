@@ -29,19 +29,18 @@ interface Report {
   breakdowns: Record<Dimension, Breakdown[]>
 }
 
-/** Keep in step with TRACKING_START and RETENTION_DAYS in lib/admin/traffic.ts. */
+/** Keep in step with TRACKING_START in lib/admin/traffic.ts. */
 const TRACKING_START = '2026-10-07'
 /** Keep in step with GA4_START in lib/admin/ga4.ts. */
 const GA4_START = '2026-10-24'
-const RETENTION_DAYS = 31
 const DAY_MS = 86_400_000
 
 const isoDay = (d: Date) => d.toISOString().slice(0, 10)
 const today = () => isoDay(new Date())
 const daysAgo = (n: number) => isoDay(new Date(Date.now() - n * DAY_MS))
 const later = (a: string, b: string) => (a > b ? a : b)
-/** First day Vercel will still serve. */
-const earliest = () => later(daysAgo(RETENTION_DAYS - 1), TRACKING_START)
+/** First day with analytics. */
+const earliest = () => TRACKING_START
 const fmtDay = (s: string, year = false) =>
   new Date(`${s}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', ...(year ? { year: 'numeric' } : {}), timeZone: 'UTC' })
 const pct = (v: number, digits = 0) => `${(v * 100).toFixed(digits)}%`
@@ -50,7 +49,7 @@ const PRESETS: { label: string; range: () => [string, string] }[] = [
   { label: 'Last 7 days', range: () => [later(daysAgo(6), earliest()), today()] },
   { label: 'Last 14 days', range: () => [later(daysAgo(13), earliest()), today()] },
   { label: 'This month', range: () => [later(today().slice(0, 8) + '01', earliest()), today()] },
-  { label: 'All available', range: () => [earliest(), today()] },
+  { label: 'Since launch', range: () => [earliest(), today()] },
 ]
 
 const BREAKDOWNS: { key: Dimension; title: string; col: string }[] = [
@@ -127,8 +126,7 @@ export default function TrafficTab() {
           ))}
         </div>
         <p className="text-xs text-gray-500 mt-3">
-          Page views from Vercel Web Analytics, counted in UTC days. Users (distinct people) from Google Analytics, counted from {fmtDay(GA4_START, true)}. On the current Vercel plan only the last {RETENTION_DAYS} days are available
-          (from {fmtDay(earliest(), true)}); analytics began on {fmtDay(TRACKING_START, true)}.
+          Page views from Vercel Web Analytics, counted in UTC days. Users (distinct people) from Google Analytics, counted from {fmtDay(GA4_START, true)}. Reports can go back to {fmtDay(TRACKING_START, true)}, when analytics began.
           Download PDF opens a print-ready copy; choose <strong>Save as PDF</strong> in the print dialog.
         </p>
       </Card>

@@ -14,15 +14,12 @@ import { GA4_START, getGa4Users, isGa4Enabled, type Ga4Users } from './ga4'
  *
  * Vercel only gives page views (its API rejects unique-visitor queries), so distinct
  * users come from Google Analytics 4 instead (see ./ga4.ts) when it is configured.
- * Vercel's Hobby plan only serves the latest 31 days, so older ranges are refused.
+ * Reports can start from TRACKING_START: Vercel still serves the whole history.
  * Days are UTC. The hidden admin page is always left out of the breakdowns.
  */
 
 /** Vercel Web Analytics was switched on (commit 70ae826) — nothing exists before this. */
 export const TRACKING_START = '2026-10-07'
-/** Days of history Vercel serves on the Hobby plan (today counts as one). Raise it on Pro. */
-export const RETENTION_DAYS = 31
-
 const METRIC = 'vercel.analytics.page_view.count'
 const DAY_MS = 86_400_000
 
@@ -66,10 +63,9 @@ const isoDay = (d: Date) => d.toISOString().slice(0, 10)
 const parseDay = (s: string) => new Date(`${s}T00:00:00Z`)
 const addDays = (s: string, n: number) => isoDay(new Date(parseDay(s).getTime() + n * DAY_MS))
 
-/** First day a report can include: analytics start, or the edge of Vercel's retention window. */
+/** First day a report can include: the day analytics were switched on. */
 export function earliestDay(): string {
-  const edge = addDays(isoDay(new Date()), -(RETENTION_DAYS - 1))
-  return edge > TRACKING_START ? edge : TRACKING_START
+  return TRACKING_START
 }
 
 /** Validates a requested range; returns an error message or the clean range. */
@@ -81,12 +77,7 @@ export function checkRange(start: string | null, end: string | null): { start: s
   if (start > end) return 'The start date must be on or before the end date.'
   const today = isoDay(new Date())
   if (start > today) return 'The start date is in the future.'
-  const first = earliestDay()
-  if (start < first) {
-    return start < TRACKING_START
-      ? `Analytics began on ${TRACKING_START}. Choose a start date on or after it.`
-      : `Vercel only keeps the last ${RETENTION_DAYS} days of analytics on the current plan. Choose a start date on or after ${first}.`
-  }
+  if (start < earliestDay()) return `Analytics began on ${TRACKING_START}. Choose a start date on or after it.`
   return { start, end: end > today ? today : end }
 }
 
