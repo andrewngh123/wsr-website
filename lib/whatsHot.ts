@@ -21,8 +21,8 @@ export interface HotItem {
 export const WHATS_HOT: HotItem[] = [
   {
     text:
-      'USA still first and France replaced Spain in the 2nd position in the 2026 WRCES 4th provisional ranking. ' +
-      '2 months to go before the final ranking. Stay tuned for more!',
+      'The top 4 (USA, France, Spain, and Italy) remains unchanged, but Great Britain enters the top 5 ' +
+      'for the first time of the year! A few weeks to go before the final ranking!',
     href: '/rankings/elite-sport',
   },
 ]
