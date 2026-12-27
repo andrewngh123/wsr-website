@@ -5,8 +5,11 @@ import RankChange from '@/components/RankChange'
 import PageHeader from '@/components/PageHeader'
 import Link from 'next/link'
 
-// Re-fetch the live Supabase data at most once a minute (see app/page.tsx).
-export const revalidate = 60
+// Always read live Supabase data. This page is rendered per visit anyway, and
+// with a timed cache the first visitor to a rarely opened country would be
+// served the old ranking, however long ago it was cached.
+export const dynamic = 'force-dynamic'
+export const fetchCache = 'force-no-store'
 
 interface Props {
   params: { code: string }
