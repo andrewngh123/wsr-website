@@ -21,7 +21,10 @@ export interface HotItem {
 export const WHATS_HOT: HotItem[] = [
   {
     text:
-      'The 2026 Final Ranking is here! USA finishes 1st, followed by France, Great Britain, Italy and Spain!',
+      'Our 2026 rankings are here! USA tops the World Ranking of Countries in Elite Sport (WRCES) for the ' +
+      '12th consecutive year, and the World Sport Power Index (WSPI) for the 5th consecutive year! ' +
+      "France dethrones Japan as the World's Fittest Country! " +
+      'Jamaica takes the WRCES Merit Ranking for the 5th consecutive year!',
     href: '/rankings/elite-sport',
   },
 ]
