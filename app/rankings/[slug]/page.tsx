@@ -5,7 +5,7 @@ import PageHeader from '@/components/PageHeader'
 import CountryFlag from '@/components/CountryFlag'
 import RankChange from '@/components/RankChange'
 import { getRankings, getLatestYear, type RankingType } from '@/lib/rankings'
-import { rankingStatus } from '@/lib/format'
+import { formatPoints, rankingStatus } from '@/lib/format'
 import { RANKED_SPORTS } from '@/lib/rankedSports'
 import { SITE_URL } from '@/lib/seo'
 
@@ -191,7 +191,7 @@ export default async function RankingLandingPage({ params }: { params: { slug: s
                           <span className="font-medium text-wsr-navy group-hover:text-wsr-blue group-hover:underline">{r.country_name}</span>
                         </Link>
                       </td>
-                      <td className="px-3 sm:px-5 py-3 text-right font-semibold text-gray-700 tabular-nums">{Math.round(Number(r.points)).toLocaleString()}</td>
+                      <td className="px-3 sm:px-5 py-3 text-right font-semibold text-gray-700 tabular-nums">{formatPoints(cfg.type, r.points)}</td>
                       <td className="px-2 sm:px-5 py-3 text-center"><RankChange change={r.change} /></td>
                     </tr>
                   ))}

@@ -23,3 +23,16 @@ export const LATEST_FINAL_YEAR = 2026
 export function rankingStatus(year: number): 'Provisional' | 'Final' {
   return year <= LATEST_FINAL_YEAR ? 'Final' : 'Provisional'
 }
+
+/**
+ * Formats a ranking score for display. WSPI and WFCR scores sit on a 0-100
+ * scale where neighbouring countries can be a few hundredths apart, so they
+ * always show two decimals; the other rankings show whole numbers.
+ */
+export function formatPoints(type: 'wrces' | 'wfcr' | 'wspi' | 'merit', points: number | string): string {
+  const digits = type === 'wspi' || type === 'wfcr' ? 2 : 0
+  return Number(points).toLocaleString('en-US', {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  })
+}

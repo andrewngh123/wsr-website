@@ -5,7 +5,7 @@ import Link from 'next/link'
 import CountryFlag from '@/components/CountryFlag'
 import RankChange from '@/components/RankChange'
 import PageHeader from '@/components/PageHeader'
-import { rankingStatus } from '@/lib/format'
+import { formatPoints, rankingStatus } from '@/lib/format'
 import { RANKED_SPORTS } from '@/lib/rankedSports'
 
 // ── Types ────────────────────────────────────────────────────────────────────
@@ -291,7 +291,7 @@ export default function RankingsPage() {
                     </Link>
                   </td>
                   <td className="px-3 sm:px-6 py-3 text-right font-semibold text-gray-700 tabular-nums">
-                    {Math.round(Number(row.points)).toLocaleString()}
+                    {formatPoints(activeTab, row.points)}
                   </td>
                   <td className="px-2 sm:px-6 py-3 text-center">
                     <RankChange change={row.change} />

@@ -1,5 +1,6 @@
 import { Metadata } from 'next'
 import { getCountryProfile, getCountryName } from '@/lib/rankings'
+import { formatPoints } from '@/lib/format'
 import CountryFlag from '@/components/CountryFlag'
 import RankChange from '@/components/RankChange'
 import PageHeader from '@/components/PageHeader'
@@ -90,7 +91,7 @@ export default async function CountryPage({ params }: Props) {
                   <div>
                     <p className="text-4xl font-extrabold text-wsr-navy">#{data.rank}</p>
                     <p className="text-sm text-gray-500 mt-1">
-                      {Math.round(Number(data.points)).toLocaleString()} pts
+                      {formatPoints(type, data.points)} pts
                     </p>
                   </div>
                   <div className="text-right">
