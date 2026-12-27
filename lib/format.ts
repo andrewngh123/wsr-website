@@ -25,12 +25,12 @@ export function rankingStatus(year: number): 'Provisional' | 'Final' {
 }
 
 /**
- * Formats a ranking score for display. WSPI and WFCR scores sit on a 0-100
- * scale where neighbouring countries can be a few hundredths apart, so they
- * always show two decimals; the other rankings show whole numbers.
+ * Formats a ranking score for display. WSPI, WFCR and Merit scores sit on a
+ * 0-100 scale where neighbouring countries can be a few hundredths apart, so
+ * they always show two decimals; WRCES points show as whole numbers.
  */
 export function formatPoints(type: 'wrces' | 'wfcr' | 'wspi' | 'merit', points: number | string): string {
-  const digits = type === 'wspi' || type === 'wfcr' ? 2 : 0
+  const digits = type === 'wrces' ? 0 : 2
   return Number(points).toLocaleString('en-US', {
     minimumFractionDigits: digits,
     maximumFractionDigits: digits,
