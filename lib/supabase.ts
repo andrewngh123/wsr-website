@@ -15,4 +15,13 @@ export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseKey)
 export const supabase = createClient(
   supabaseUrl ?? 'https://placeholder.supabase.co',
   supabaseKey ?? 'placeholder-anon-key',
+  {
+    global: {
+      // Next.js caches server-side fetches separately from the page itself. Keep
+      // that cache as short as the pages' own `revalidate = 60`, otherwise a
+      // rebuilt page can still show old rankings. (Not `no-store`: that would
+      // make every page fully dynamic.) Browsers ignore the `next` option.
+      fetch: (input, init) => fetch(input, { ...init, next: { revalidate: 60 } }),
+    },
+  },
 )

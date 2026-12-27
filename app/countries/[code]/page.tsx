@@ -5,8 +5,8 @@ import RankChange from '@/components/RankChange'
 import PageHeader from '@/components/PageHeader'
 import Link from 'next/link'
 
-// Re-fetch the live Supabase data at most once an hour (see app/page.tsx).
-export const revalidate = 3600
+// Re-fetch the live Supabase data at most once a minute (see app/page.tsx).
+export const revalidate = 60
 
 interface Props {
   params: { code: string }

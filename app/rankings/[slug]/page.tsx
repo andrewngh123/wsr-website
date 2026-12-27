@@ -9,7 +9,7 @@ import { rankingStatus } from '@/lib/format'
 import { RANKED_SPORTS } from '@/lib/rankedSports'
 import { SITE_URL } from '@/lib/seo'
 
-export const revalidate = 3600 // refresh data hourly
+export const revalidate = 60 // refresh data every minute
 
 type SlugConfig = {
   type: RankingType
