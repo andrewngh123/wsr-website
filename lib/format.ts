@@ -12,9 +12,9 @@
 //  • Years up to and including this number show as  "<year> Final Ranking"
 //  • Any later year (the current in-progress season) shows as "<year> Provisional Ranking"
 //
-//  Example: when the 2026 final ranking is released, change 2025 to 2026.
+//  Example: when the 2027 final ranking is released, change 2026 to 2027.
 // ─────────────────────────────────────────────────────────────────────────────
-export const LATEST_FINAL_YEAR = 2025
+export const LATEST_FINAL_YEAR = 2026
 
 /**
  * Returns whether a given ranking year should be labelled "Final" or
