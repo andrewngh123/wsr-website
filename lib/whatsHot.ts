@@ -21,8 +21,7 @@ export interface HotItem {
 export const WHATS_HOT: HotItem[] = [
   {
     text:
-      'The top 4 (USA, France, Spain, and Italy) remains unchanged, but Great Britain enters the top 5 ' +
-      'for the first time of the year! A few weeks to go before the final ranking!',
+      'The 2026 Final Ranking is here! USA finishes 1st, followed by France, Great Britain, Italy and Spain!',
     href: '/rankings/elite-sport',
   },
 ]
