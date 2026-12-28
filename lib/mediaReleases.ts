@@ -9,7 +9,7 @@ export const MEDIA_RELEASES: MediaSource[] = [
   {
     source: "L'Équipe",
     articles: [
-      { title: "« La Chine est bien moins performante que la France » : quel est ce classement qui fait de la France la deuxième meilleure nation sportive en 2026 ?", link: "https://www.lequipe.fr/Tous-sports/Actualites/-la-chine-est-bien-moins-performante-que-la-france-quel-est-ce-classement-qui-fait-de-la-france-la-deuxieme-meilleure-nation-sportive-en-2026/1753501" },
+      { title: "« La Chine est bien moins performante que la France » : quel est ce classement qui fait de la France la deuxième meilleure nation sportive en 2026 ?", link: "https://www.lequipe.fr/Tous-sports/Actualites/-la-chine-est-bien-moins-performante-que-la-france-quel-est-ce-classement-qui-fait-de-la-france-la-deuxieme-meilleure-nation-sportive-en-2026/1753501", image: "/media/lequipe-2026.webp" },
     ],
   },
   {
