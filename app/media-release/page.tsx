@@ -7,7 +7,7 @@ import { MEDIA_RELEASES } from '@/lib/mediaReleases'
 
 export const metadata: Metadata = {
   title: 'Media Release',
-  description: 'Press coverage and media articles about World Sports Rankings from AIPS, Le Figaro, Le Monde and more.',
+  description: 'Press coverage and media articles about World Sports Rankings from L\'Équipe, AIPS, Le Figaro, Le Monde and more.',
   alternates: { canonical: '/media-release' },
 }
 

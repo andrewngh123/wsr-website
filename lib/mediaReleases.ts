@@ -7,6 +7,12 @@ export type MediaSource = { source: string; articles: MediaArticle[] }
 
 export const MEDIA_RELEASES: MediaSource[] = [
   {
+    source: "L'Équipe",
+    articles: [
+      { title: "« La Chine est bien moins performante que la France » : quel est ce classement qui fait de la France la deuxième meilleure nation sportive en 2026 ?", link: "https://www.lequipe.fr/Tous-sports/Actualites/-la-chine-est-bien-moins-performante-que-la-france-quel-est-ce-classement-qui-fait-de-la-france-la-deuxieme-meilleure-nation-sportive-en-2026/1753501" },
+    ],
+  },
+  {
     source: "AIPS",
     articles: [
       { title: "USA leads 2025 World Ranking of Countries in Elite Sport (WRCES)", link: "https://www.aipsmedia.com/index.html?page=artdetail&art=37663", image: "https://images.ctfassets.net/urx0o1aho2r4/2PfkR8A2dxJutKN9YT5cF4/e0afdaaab4c123b982b1408db23d4dfd/WSR_LOGO.PNG" },
