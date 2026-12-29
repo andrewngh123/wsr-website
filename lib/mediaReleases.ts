@@ -13,8 +13,15 @@ export const MEDIA_RELEASES: MediaSource[] = [
     ],
   },
   {
+    source: "RMC Sport",
+    articles: [
+      { title: "La France est le deuxième plus grand pays de sport en 2026 selon un classement bien précis", link: "https://rmcsport.bfmtv.com/jeux-olympiques/la-france-est-le-deuxieme-meilleur-pays-de-sport-en-2026-selon-un-classement-bien-precis_AV-202612290246.html", date: "2026-12-29", image: "https://io-fsly-bfmtv.cdn.nextradiotv.com/33HpOlHcTVwKfSdEPiaevu0ImZo=/0x106:2048x1258/images/Laura-Glauser-le-20-decembre-2026-2408287.jpg" },
+    ],
+  },
+  {
     source: "AIPS",
     articles: [
+      { title: "USA leads 2026 World Ranking of Countries in Elite Sport, ahead of France and Great Britain", link: "https://www.aipsmedia.com/aips/pages/articles/2026/38957.html", date: "2026-12-29", image: "https://www.aipsmedia.com/healthsystem_project/aips/pages/images/news/2026/6b322cd7c9c18_69a0274dc9689_WSR_LOGO%20.jpg" },
       { title: "USA leads 2025 World Ranking of Countries in Elite Sport (WRCES)", link: "https://www.aipsmedia.com/index.html?page=artdetail&art=37663", image: "https://images.ctfassets.net/urx0o1aho2r4/2PfkR8A2dxJutKN9YT5cF4/e0afdaaab4c123b982b1408db23d4dfd/WSR_LOGO.PNG" },
       { title: "WRCES 2024: The Ultimate Global Sports Ranking –  Which Nation Reigns Supreme?", link: "https://www.aipsmedia.com/aips/pages/articles/2025/36258.html", date: "2025-01-01", image: "https://images.ctfassets.net/urx0o1aho2r4/5CYwC0Uo7YwLAjbndjKNfU/1af5e91a78168e139faa1e6b563a77a2/44_-_AIPS.jpg" },
       { title: "USA, Great Britain and France lead World Ranking of Countries in Elite Sports 2023 podium", link: "https://www.aipsmedia.com/aips/pages/articles/2024/34985.html", date: "2024-01-01", image: "https://images.ctfassets.net/urx0o1aho2r4/5NzmvxFOXDfZcSlN0jiaZW/dd6dc79481607a5e53d6cc789e6d8747/1-_AIPS.jpg" },
